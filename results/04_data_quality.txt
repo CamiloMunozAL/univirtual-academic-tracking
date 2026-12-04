@@ -12,3 +12,25 @@
             59 | Miguel  | Cardona   |   MIGUEL.CARDONA97@UTP.EDU.CO  | La Virginia
 (4 rows)
 
+ id_estudiante |   estudiante   |            curso            | id_matricula | fecha_matricula | ultimo_acceso | nota_actual 
+---------------+----------------+-----------------------------+--------------+-----------------+---------------+-------------
+             5 | Miguel Cardona | Fundamentos de Programación |           10 | 2026-08-06      | 2026-11-05    |         4.4
+             5 | Miguel Cardona | Estadística Aplicada        |           11 | 2026-08-19      | 2026-11-06    |         4.1
+            18 | Daniela López  | Estadística Aplicada        |           35 | 2026-08-16      | 2026-09-07    |         4.2
+            59 | Miguel Cardona | Bases de Datos I            |          132 | 2026-08-18      | 2026-10-23    |         2.0
+            59 | Miguel Cardona | Diseño Instruccional        |          133 | 2026-08-12      | 2026-11-01    |         4.6
+            60 | Daniela López  | Analítica de Datos          |          134 | 2026-08-12      | 2026-11-12    |         1.7
+(6 rows)
+
+ correo_normalizado | id_curso | cantidad 
+--------------------+----------+----------
+(0 rows)
+
+ id_matricula | id_estudiante | id_curso | fecha_matricula | ultimo_acceso | nota_actual 
+--------------+---------------+----------+-----------------+---------------+-------------
+(0 rows)
+
+ id_matricula | id_estudiante | id_curso | fecha_matricula | ultimo_acceso | nota_actual 
+--------------+---------------+----------+-----------------+---------------+-------------
+(0 rows)
+
