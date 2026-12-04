@@ -1,0 +1,14 @@
+ id_estudiante | nombres | apellidos |             correo             |     correo_normalizado      
+---------------+---------+-----------+--------------------------------+-----------------------------
+            59 | Miguel  | Cardona   |   MIGUEL.CARDONA97@UTP.EDU.CO  | miguel.cardona97@utp.edu.co
+            60 | Daniela | López     | Daniela.lopez52@utp.edu.co     | daniela.lopez52@utp.edu.co
+(2 rows)
+
+ id_estudiante | nombres | apellidos |             correo             |   ciudad    
+---------------+---------+-----------+--------------------------------+-------------
+            18 | Daniela | López     | daniela.lopez52@utp.edu.co     | Armenia
+            60 | Daniela | López     | Daniela.lopez52@utp.edu.co     | Armenia
+             5 | Miguel  | Cardona   | miguel.cardona97@utp.edu.co    | La Virginia
+            59 | Miguel  | Cardona   |   MIGUEL.CARDONA97@UTP.EDU.CO  | La Virginia
+(4 rows)
+
