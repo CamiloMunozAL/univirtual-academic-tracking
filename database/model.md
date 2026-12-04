@@ -17,18 +17,18 @@ erDiagram
 
     ESTUDIANTES {
         INTEGER id_estudiante PK
-        VARCHAR nombres
-        VARCHAR apellidos
-        VARCHAR correo
-        VARCHAR ciudad
+        TEXT nombres
+        TEXT apellidos
+        TEXT correo
+        TEXT ciudad
     }
 
     CURSOS {
         INTEGER id_curso PK
-        VARCHAR codigo
-        VARCHAR nombre
-        VARCHAR programa
-        VARCHAR docente
+        TEXT codigo
+        TEXT nombre
+        TEXT programa
+        TEXT docente
     }
 
     MATRICULAS {
