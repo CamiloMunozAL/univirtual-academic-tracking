@@ -7,7 +7,8 @@ select
     m.ultimo_acceso,
     date '2026-11-15' - coalesce(
         m.ultimo_acceso, m.fecha_matricula
-    ) as dias_sin_ingresar
+    ) as dias_sin_ingresar,
+    m.id_matricula
 from matriculas m
 inner join estudiantes e on m.id_estudiante = e.id_estudiante
 inner join cursos c on m.id_curso = c.id_curso
