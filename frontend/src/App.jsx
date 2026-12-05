@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getInactiveStudents } from "./services/studentService";
 import "./App.css";
+import StudentTable from "./components/StudentTable";
 
 function App() {
   const [students, setStudents] = useState([]);
@@ -9,7 +10,7 @@ function App() {
 
   // Consulta estudiantes inactivos al cargar el componente
   useEffect(() => {
-    async function fetchInactiveStudents(){
+    async function fetchInactiveStudents() {
       try {
         const data = await getInactiveStudents();
         setStudents(data);
@@ -31,7 +32,10 @@ function App() {
       {loading && <p>Cargando estudiantes...</p>}
       {error && <p>Error al consultar los datos: {error}</p>}
       {!loading && !error && (
-        <p>Total de registros: {students.length}</p>
+        <>
+          <p>Total de registros: {students.length}</p>
+          <StudentTable students={students} />
+        </>
       )}
     </main>
   );
