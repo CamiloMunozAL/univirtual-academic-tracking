@@ -17,12 +17,26 @@ const columns = [
   { key: "dias_sin_ingresar", label: "Días sin ingresar" },
 ];
 
-/**
- * Componente que renderiza la tabla de matrículas inactivas.
- *
- * @param {Object} props
- * @param {Array} props.students - Registros de matrículas inactivas.
- */
+function sortStudents(students, { key, direction }) {
+  // Ordena una copia para conservar intacto el arreglo recibido.
+  return [...students].sort((firstStudent, secondStudent) => {
+    const firstValue = firstStudent[key];
+    const secondValue = secondStudent[key];
+
+    // Deja las fechas nulas al final antes de aplicar la dirección del orden.
+    if (firstValue === null && secondValue === null) return 0;
+    if (firstValue === null) return 1;
+    if (secondValue === null) return -1;
+
+    // En formato YYYY-MM-DD, el orden de texto coincide con el de las fechas.
+    const comparison =
+      typeof firstValue === "number" && typeof secondValue === "number"
+        ? firstValue - secondValue
+        : firstValue.trim().localeCompare(secondValue.trim(), "es");
+
+    return direction === "asc" ? comparison : -comparison;
+  });
+}
 
 function StudentTable({ students }) {
   // Orden inicial: estudiantes con más días sin ingresar.
@@ -34,7 +48,7 @@ function StudentTable({ students }) {
   // Invierte la dirección si se selecciona la misma columna.
   function handleSort(key) {
     setSortConfig((prevConfig) => ({
-      key: key,
+      key,
       direction:
         prevConfig.key === key && prevConfig.direction === "asc"
           ? "desc"
@@ -42,30 +56,7 @@ function StudentTable({ students }) {
     }));
   }
 
-  // Crea una copia del arreglo para no modificar la prop original.
-  const sortedStudents = [...students];
-
-  sortedStudents.sort((a, b) => {
-    const firstValue = a[sortConfig.key];
-    const secondValue = b[sortConfig.key];
-
-    // Mantiene los registros sin último acceso al final en ambas direcciones.
-    if (firstValue === null && secondValue === null) return 0;
-    if (firstValue === null) return 1;
-    if (secondValue === null) return -1;
-
-    let comparison;
-
-    // Las fechas en formato YYYY-MM-DD también se comparan como texto.
-    if (typeof firstValue === "number" && typeof secondValue === "number") {
-      comparison = firstValue - secondValue;
-    } else {
-      comparison = firstValue.trim().localeCompare(secondValue.trim(), "es");
-    }
-
-    return sortConfig.direction === "asc" ? comparison : -comparison;
-  });
-
+  const sortedStudents = sortStudents(students, sortConfig);
   const isAscending = sortConfig.direction === "asc";
   const sortOrder = isAscending ? "ascending" : "descending";
   const sortArrow = isAscending ? "↑" : "↓";
