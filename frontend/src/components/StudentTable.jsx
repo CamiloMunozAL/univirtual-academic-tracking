@@ -47,7 +47,13 @@ function StudentTable({ students }) {
                 )}
               </td>
               <td>
-                <span className="days-badge">{student.dias_sin_ingresar}</span>
+                <span className="days-badge">
+                  {student.dias_sin_ingresar}{" "}
+                  {student.dias_sin_ingresar === 1 ? "día" : "días"}
+                </span>
+                {student.ultimo_acceso === null && (
+                  <small className="inactivity-note">Desde su matrícula</small>
+                )}
               </td>
             </tr>
           ))}
