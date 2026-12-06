@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 // Formatea las fechas según la región colombiana
 const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
   day: "2-digit",
@@ -5,6 +7,15 @@ const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
   year: "numeric",
   timeZone: "UTC",
 });
+
+// Define las columnas de la tabla y las propiedades por las que se pueden ordenar.
+const columns = [
+  { key: "nombre", label: "Nombre" },
+  { key: "correo", label: "Correo electrónico" },
+  { key: "curso", label: "Curso" },
+  { key: "ultimo_acceso", label: "Último acceso" },
+  { key: "dias_sin_ingresar", label: "Días sin ingresar" },
+];
 
 /**
  * Componente que renderiza la tabla de matrículas inactivas.
@@ -14,6 +25,46 @@ const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
  */
 
 function StudentTable({ students }) {
+  // Orden inicial: estudiantes con más días sin ingresar.
+  const [sortConfig, setSortConfig] = useState({
+    key: "dias_sin_ingresar",
+    direction: "desc",
+  });
+
+  // Invierte la dirección si se selecciona la misma columna.
+  function handleSort(key) {
+    setSortConfig((prevConfig) => ({
+      key: key,
+      direction:
+        prevConfig.key === key && prevConfig.direction === "asc"
+          ? "desc"
+          : "asc",
+    }));
+  }
+
+  // Crea una copia del arreglo para no modificar la prop original.
+  const sortedStudents = [...students];
+
+  sortedStudents.sort((a, b) => {
+    const firstValue = a[sortConfig.key];
+    const secondValue = b[sortConfig.key];
+
+    // Mantiene los registros sin último acceso al final en ambas direcciones.
+    if (firstValue === null && secondValue === null) return 0;
+    if (firstValue === null) return 1;
+    if (secondValue === null) return -1;
+
+    let comparison;
+
+    // Las fechas en formato YYYY-MM-DD también se comparan como texto.
+    if (typeof firstValue === "number" && typeof secondValue === "number") {
+      comparison = firstValue - secondValue;
+    } else {
+      comparison = firstValue.localeCompare(secondValue, "es");
+    }
+
+    return sortConfig.direction === "asc" ? comparison : -comparison;
+  });
   return (
     <div
       className="panel table-scroll"
@@ -24,15 +75,17 @@ function StudentTable({ students }) {
       <table className="student-table">
         <thead>
           <tr>
-            <th scope="col">Nombre</th>
-            <th scope="col">Correo electrónico</th>
-            <th scope="col">Curso</th>
-            <th scope="col">Último acceso</th>
-            <th scope="col">Días sin ingresar</th>
+            {columns.map((column) => (
+              <th key={column.key} scope="col">
+                <button type="button" onClick={() => handleSort(column.key)}>
+                  {column.label}
+                </button>
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {students.map((student) => (
+          {sortedStudents.map((student) => (
             <tr key={student.id_matricula}>
               <th scope="row">{student.nombre}</th>
               <td className="student-email">{student.correo}</td>
