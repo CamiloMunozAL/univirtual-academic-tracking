@@ -60,7 +60,7 @@ function StudentTable({ students }) {
     if (typeof firstValue === "number" && typeof secondValue === "number") {
       comparison = firstValue - secondValue;
     } else {
-      comparison = firstValue.localeCompare(secondValue, "es");
+      comparison = firstValue.trim().localeCompare(secondValue.trim(), "es");
     }
 
     return sortConfig.direction === "asc" ? comparison : -comparison;
