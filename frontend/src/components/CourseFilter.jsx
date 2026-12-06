@@ -1,3 +1,12 @@
+/**
+ * Permite filtrar las matrículas mediante el identificador del curso.
+ *
+ * @param {Object} props
+ * @param {Array} props.courses - catalogo cursos complet
+ * @param {string} props.selectedCourse - Identificador del curso seleccionado.
+ * @param {Function} props.onCourseChange - Función para actualizar la selección.
+ */
+
 import { useRef } from "react";
 
 function CourseFilter({ courses, selectedCourse, onCourseChange }) {

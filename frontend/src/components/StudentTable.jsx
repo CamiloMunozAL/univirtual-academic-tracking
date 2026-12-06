@@ -1,4 +1,4 @@
-// Las fechas de PostgreSQL no tienen hora ni zona horaria.
+// Formatea las fechas según la región colombiana
 const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
   day: "2-digit",
   month: "2-digit",
@@ -6,9 +6,21 @@ const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
   timeZone: "UTC",
 });
 
+/**
+ * Componente que renderiza la tabla de matrículas inactivas.
+ *
+ * @param {Object} props
+ * @param {Array} props.students - Registros de matrículas inactivas.
+ */
+
 function StudentTable({ students }) {
   return (
-    <div className="panel table-scroll" role="region" aria-label="Matrículas inactivas por curso" tabIndex={0}>
+    <div
+      className="panel table-scroll"
+      role="region"
+      aria-label="Matrículas inactivas por curso"
+      tabIndex={0}
+    >
       <table className="student-table">
         <thead>
           <tr>

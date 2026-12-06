@@ -14,6 +14,7 @@ function App() {
   const [requestAttempt, setRequestAttempt] = useState(0);
 
   useEffect(() => {
+    // la variable permite ignorar los resultados de ejecuciones anteriores del efecto
     let isCurrent = true;
 
     // Consulta las matrículas y el catálogo completo en paralelo.
@@ -23,13 +24,19 @@ function App() {
           getInactiveStudents(),
           getCourses(),
         ]);
-
+        // Solo actualiza el estado si la ejecución del efecto es la más reciente.
         if (isCurrent) {
           setInactiveStudents(studentData);
           setCourses(courseData);
         }
-      } catch {
-        if (isCurrent) setHasError(true);
+      } catch (error) {
+        if (isCurrent) {
+          console.error(
+            "Error al consultar los datos de la base de datos",
+            error,
+          );
+          setHasError(true);
+        }
       } finally {
         if (isCurrent) setLoading(false);
       }
@@ -39,15 +46,17 @@ function App() {
     return () => {
       isCurrent = false;
     };
+    // efecto se ejecuta nuevamente cuando cambia el valor de requestAttempt para reintentar la consulta en caso de error
   }, [requestAttempt]);
 
+  // Restablecer los estados para reintentar la consulta de datos en caso de error
   function retryRequest() {
     setHasError(false);
     setLoading(true);
     setRequestAttempt((attempt) => attempt + 1);
   }
 
-  // El filtro conserva el orden de las matrículas recibido de Supabase.
+  // filtro de estudiantes inactivos según el curso seleccionado, si no hay curso seleccionado se muestran todos los estudiantes inactivos
   const filteredStudents = selectedCourse
     ? inactiveStudents.filter(
         (student) => student.id_curso === Number(selectedCourse),
@@ -113,7 +122,9 @@ function App() {
           <div className="panel state-panel error-state">
             <div role="alert">
               <h2>No se pudieron cargar los datos</h2>
-              <p>Ocurrió un error al consultar el servicio de la base de datos.</p>
+              <p>
+                Ocurrió un error al consultar el servicio de la base de datos.
+              </p>
             </div>
             <button
               className="button retry-button"
