@@ -1,28 +1,38 @@
-/**
- * Selector para filtrar regustros por curso
- * @param {Object} props
- * @param {Array<string>} props.courses - Cursos disponibles.
- * @param {string} props.selectedCourse - Curso seleccionado.
- * @param {Function} props.onCourseChange - Función para cambiar el curso.
- */
+import { useRef } from "react";
 
 function CourseFilter({ courses, selectedCourse, onCourseChange }) {
+  const selectRef = useRef(null);
+
+  function clearFilter() {
+    onCourseChange("");
+    // Devuelve el foco al selector cuando desaparece el botón.
+    selectRef.current.focus();
+  }
+
   return (
-    <div>
-      <label htmlFor="course-filter">Filtrar por curso:</label>
-      <select
-        id="course-filter"
-        value={selectedCourse}
-        onChange={(e) => onCourseChange(e.target.value)}
-      >
-        <option value="">Todos</option>
-        {courses.map((course) => (
-          <option key={course.id_curso} value={course.id_curso}>
-            {course.nombre}
-          </option>
-        ))}
-      </select>
-    </div>
+    <section className="panel course-filter" aria-label="Filtro de matrículas">
+      <div className="course-field">
+        <label htmlFor="course-filter">Filtrar por curso</label>
+        <select
+          ref={selectRef}
+          id="course-filter"
+          value={selectedCourse}
+          onChange={(event) => onCourseChange(event.target.value)}
+        >
+          <option value="">Todos los cursos ({courses.length})</option>
+          {courses.map((course) => (
+            <option key={course.id_curso} value={course.id_curso}>
+              {course.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
+      {selectedCourse && (
+        <button className="button" type="button" onClick={clearFilter}>
+          Limpiar filtro
+        </button>
+      )}
+    </section>
   );
 }
 

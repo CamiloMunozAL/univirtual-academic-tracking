@@ -1,35 +1,47 @@
-/*
-Tabla para mostrar estudiantes inactivos
-*/
+// Las fechas de PostgreSQL no tienen hora ni zona horaria.
+const accessDateFormat = new Intl.DateTimeFormat("es-CO", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function StudentTable({ students }) {
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Correo</th>
-          <th>Curso</th>
-          <th>Último acceso</th>
-          <th>Días sin ingresar</th>
-        </tr>
-      </thead>
-      <tbody>
-        {students.map((student) => (
-          <tr key={student.id_matricula}>
-            <td>{student.nombre}</td>
-            <td>{student.correo}</td>
-            <td>{student.curso}</td>
-            <td>
-              {student.ultimo_acceso
-                ? student.ultimo_acceso
-                : "No ha ingresado"}
-            </td>
-            <td>{student.dias_sin_ingresar}</td>
+    <div className="panel table-scroll" role="region" aria-label="Matrículas inactivas por curso" tabIndex={0}>
+      <table className="student-table">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Correo electrónico</th>
+            <th scope="col">Curso</th>
+            <th scope="col">Último acceso</th>
+            <th scope="col">Días sin ingresar</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student.id_matricula}>
+              <th scope="row">{student.nombre}</th>
+              <td className="student-email">{student.correo}</td>
+              <td>{student.curso}</td>
+              <td className="access-date">
+                {student.ultimo_acceso === null ? (
+                  <span className="no-access">Nunca ha ingresado</span>
+                ) : (
+                  <time dateTime={student.ultimo_acceso}>
+                    {accessDateFormat.format(new Date(student.ultimo_acceso))}
+                  </time>
+                )}
+              </td>
+              <td>
+                <span className="days-badge">{student.dias_sin_ingresar}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
