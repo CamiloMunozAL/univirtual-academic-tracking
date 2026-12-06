@@ -4,7 +4,7 @@
 
 Prueba técnica para el proceso de selección de practicantes del Área de Sistemas de Univirtual, Universidad Tecnológica de Pereira.
 
-**Aplicación publicada:** [Seguimiento académico](https://camilomunozal.github.io/univirtual-academic-tracking/)
+**Aplicación publicada:** <https://camilomunozal.github.io/univirtual-academic-tracking/>
 
 **Consultas SQL:** [Ver consultas](database/queries/)
 
