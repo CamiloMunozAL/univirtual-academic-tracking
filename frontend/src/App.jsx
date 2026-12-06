@@ -95,8 +95,9 @@ function App() {
           <div className="panel introduction">
             <h1>Estudiantes inactivos por curso</h1>
             <p>
-              Consulta las matrículas con más de 14 días desde el último acceso
-              al curso y las que aún no registran ningún ingreso.
+              Resultado de la consulta SQL correspondiente al literal a) de la
+              prueba técnica. Se muestran las matrículas con más de 14 días sin
+              ingresar al curso o que nunca han registrado un acceso.
             </p>
           </div>
           <div className="record-count" role="status" aria-atomic="true">
