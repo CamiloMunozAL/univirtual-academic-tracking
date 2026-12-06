@@ -65,6 +65,11 @@ function StudentTable({ students }) {
 
     return sortConfig.direction === "asc" ? comparison : -comparison;
   });
+
+  const isAscending = sortConfig.direction === "asc";
+  const sortOrder = isAscending ? "ascending" : "descending";
+  const sortArrow = isAscending ? "↑" : "↓";
+
   return (
     <div
       className="panel table-scroll"
@@ -75,13 +80,28 @@ function StudentTable({ students }) {
       <table className="student-table">
         <thead>
           <tr>
-            {columns.map((column) => (
-              <th key={column.key} scope="col">
-                <button type="button" onClick={() => handleSort(column.key)}>
-                  {column.label}
-                </button>
-              </th>
-            ))}
+            {columns.map((column) => {
+              const isSorted = sortConfig.key === column.key;
+
+              return (
+                <th
+                  key={column.key}
+                  scope="col"
+                  aria-sort={isSorted ? sortOrder : undefined}
+                >
+                  <button
+                    className="sort-button"
+                    type="button"
+                    onClick={() => handleSort(column.key)}
+                  >
+                    {column.label}
+                    <span className="sort-indicator" aria-hidden="true">
+                      {isSorted ? sortArrow : "↕"}
+                    </span>
+                  </button>
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
