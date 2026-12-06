@@ -1,0 +1,18 @@
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Configuraciones locales de editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.log
+temporal/*
+
+# Archivos de entorno
+.env
+.env.*
+!.env.example
