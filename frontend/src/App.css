@@ -25,8 +25,8 @@
 /* Encabezado institucional */
 .site-header {
   color: var(--color-header-text);
-  background: var(--color-header);
-  border-bottom: 1px solid var(--color-header-panel);
+  background: linear-gradient(100deg, var(--color-header), var(--color-primary-dark));
+  border-bottom: 1px solid var(--color-primary-dark);
   box-shadow: var(--shadow-panel);
 }
 
@@ -87,7 +87,7 @@
 
 .brand-label,
 .cutoff-date {
-  background: var(--color-header-panel);
+  background: var(--color-primary-dark);
   border: 1px solid var(--color-control-border);
 }
 
@@ -167,7 +167,6 @@
 }
 
 .record-count-label {
-  color: var(--color-primary-light);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -245,13 +244,48 @@
 }
 
 .student-table thead {
-  background: #e4e6f2;
+  background: #e9eef4;
 }
 
 .student-table thead th {
+  padding: 0.375rem 0.625rem;
   font-size: 0.75rem;
   letter-spacing: 0.055em;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.375rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  letter-spacing: inherit;
+  text-align: inherit;
   text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.sort-button:hover,
+.student-table [aria-sort] .sort-button {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+}
+
+.sort-indicator {
+  flex: 0 0 1rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.student-table [aria-sort] .sort-indicator {
+  color: inherit;
 }
 
 .student-table tbody tr {

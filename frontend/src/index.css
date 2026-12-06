@@ -1,26 +1,25 @@
-/* Paleta y valores compartidos */
+/* Paleta inspirada en el campus de Univirtual y valores compartidos */
 :root {
   --color-text: #111827;
-  --color-background: #eaebf4;
+  --color-background: #f0f1f5;
   --color-muted: #475569;
-  --color-header: #0f172a;
-  --color-header-panel: #1e293b;
+  --color-header: #0e2032;
   --color-header-text: #f8fafc;
   --color-header-muted: #cbd5e1;
-  --color-primary: #4338ca;
-  --color-primary-dark: #312e81;
-  --color-primary-light: #e0e7ff;
+  --color-primary: #1976d2;
+  --color-primary-dark: #153b60;
+  --color-primary-light: #e5f0fc;
   --color-on-primary: #fff;
-  --color-surface: #f8f9fe;
-  --color-surface-alt: #f1f2fa;
-  --color-border: #c7cbe0;
+  --color-surface: #fff;
+  --color-surface-alt: #f7f9fc;
+  --color-border: #dde1e6;
   --color-control-border: #64748b;
   --color-error: #991b1b;
   --color-error-surface: #fff1f2;
 
   --radius: 0.75rem;
   --radius-panel: 1rem;
-  --shadow-panel: 0 2px 8px rgb(15 23 42 / 7%);
+  --shadow-panel: 0 2px 8px rgb(14 32 50 / 7%);
   --transition: 150ms ease-out;
 
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
