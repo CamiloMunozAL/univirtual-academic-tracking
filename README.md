@@ -54,6 +54,7 @@ El frontend consulta la base de datos remota mediante Supabase, por lo que no re
 - Durante la exploración de los datos en DBeaver observé coincidencias entre nombres y diferencias en los correos. Comprobé los posibles duplicados mediante SQL, conservé los datos originales y documenté una propuesta de corrección.
 - Utilicé una vista SQL para centralizar la lógica de inactividad. Configuré permisos de solo lectura sobre `estudiantes_inactivos` y `cursos`, una política RLS en esta última tabla y restringí el acceso anónimo directo a `estudiantes` y `matriculas`.
 - Incorporé el ordenamiento por columnas como funcionalidad adicional, ya que es habitual en las tablas de datos y mejora su usabilidad sin ampliar considerablemente el alcance. Debido al reducido volumen de registros, implementé el filtrado y el ordenamiento en el frontend, sin dependencias ni peticiones adicionales. Conservé el orden inicial por días de inactividad y los registros sin acceso al final al ordenar por fecha.
+- La paleta usa tonos aproximados de azul marino, azul y gris claro que observé al consultar el campus virtual de Univirtual.
 
 ## Despliegue
 
