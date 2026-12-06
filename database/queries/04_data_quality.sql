@@ -31,7 +31,7 @@ where lower(trim(correo)) in (
 order by lower(trim(correo)), id_estudiante;
 
 
--- Observacion a partir de resultados: estudiantes con id_estudiante 5 y 18 tienen el mismo correo, y estudiantes con id_estudiante 59 y 60 también tienen el mismo correo.
+-- Observacion a partir de resultados: estudiantes con id_estudiante 5 y 59 tienen el mismo correo, y estudiantes con id_estudiante 18 y 60 también tienen el mismo correo.
 
 -- Revisar las matriculas asociadas a los estudiantes duplicados.
 select
